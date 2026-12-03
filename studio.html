@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Merakia Publisher Studio — TikTok Integration</title>
+  <link rel="icon" type="image/jpeg" href="./avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: rgba(14, 19, 29, 0.94);
+      --border: rgba(212, 175, 102, 0.28);
+      --gold: #e0b96b;
+      --gold-bright: #f5d896;
+      --text: #f3efe6;
+      --muted: #9aa6bc;
+      --teal: #25f4ee;
+      --pink: #fe2c55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(224, 185, 107, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--gold-bright); text-decoration: none; }
+    .nav {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 9, 14, 0.88);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      font-size: 18px;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--gold); }
+    .nav-right { display: flex; gap: 16px; font-size: 13.5px; color: var(--muted); align-items: center; }
+    .main {
+      max-width: 1080px;
+      margin: 28px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      color: var(--gold-bright);
+    }
+    h2 { margin: 0 0 12px; font-size: 17px; color: #fff; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+    .scope {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(37, 244, 238, 0.1);
+      border: 1px solid rgba(37, 244, 238, 0.35);
+      color: #99f6e4;
+    }
+    .btn-tt {
+      width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(254, 44, 85, 0.5);
+      background: linear-gradient(135deg, #111827, #1f1220);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(254, 44, 85, 0.22);
+    }
+    .btn-tt:hover { border-color: var(--teal); }
+    .btn-gold {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #e0b96b, #b6842c);
+      color: #0b0e14;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-outline {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .creator-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.09);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-top: 14px;
+    }
+    .creator-box img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1.5px solid #86efac; }
+    .preview-box {
+      margin-top: 16px;
+      background: #05070b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    video { width: 100%; max-height: 290px; border-radius: 8px; background: #000; }
+    .field { margin-bottom: 16px; }
+    label.lbl { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: #090d15;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    select:focus, textarea:focus, input:focus { outline: none; border-color: var(--gold); }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .check-item { display: flex; align-items: center; gap: 7px; font-size: 13.5px; cursor: pointer; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-opt {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .mode-opt.active { border-color: var(--gold); background: rgba(224, 185, 107, 0.12); }
+    .disclosure-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sub-checks { margin-top: 10px; padding-left: 8px; display: none; flex-direction: column; gap: 8px; }
+    .sub-checks.show { display: flex; }
+    .warn {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 12.5px;
+      display: none;
+    }
+    .music-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+    }
+    .status-log {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #05070b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./avatar.jpg" alt="Merakia Logo" />
+        <span>MERAKIA STUDIO</span>
+      </a>
+      <div class="nav-right">
+        <a href="./index.html">Homepage</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Left Column: TikTok Login Kit & Video Source -->
+    <section class="card">
+      <h1>TikTok Integration</h1>
+      <p class="muted">Connect your TikTok creator account via Login Kit OAuth 2.0 and publish historical educational videos via Content Posting API.</p>
+
+      <div class="badge-row">
+        <span class="scope">user.info.basic</span>
+        <span class="scope">video.upload</span>
+        <span class="scope">video.publish</span>
+      </div>
+
+      <button id="btnConnectTikTok" class="btn-tt" type="button">
+        <span>♪ Continue with TikTok</span>
+      </button>
+
+      <div id="creatorBox" class="creator-box" style="display:none;">
+        <img id="creatorAvatar" src="./avatar.jpg" alt="Creator Avatar" />
+        <div>
+          <div id="creatorName" style="font-weight:700;color:#86efac;">Merakia (@merakia41)</div>
+          <div id="creatorMeta" class="muted" style="font-size:12px;">Max video length: 600s · Connected</div>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="muted" style="font-size:12.5px;font-weight:600;">Video Preview (9:16 MP4)</span>
+          <button id="btnLoadSample" class="btn-outline" type="button">Load Episode 001 Clip</button>
+        </div>
+        <video id="videoPreview" controls playsinline muted></video>
+        <div style="margin-top:8px;">
+          <input id="filePicker" type="file" accept="video/mp4,video/quicktime" style="font-size:12px;color:var(--muted);width:100%;" />
+        </div>
+        <div id="videoInfo" class="muted" style="font-size:12px;margin-top:6px;">No video selected yet.</div>
+      </div>
+    </section>
+
+    <!-- Right Column: TikTok Content Posting Form (UX Compliant) -->
+    <section class="card">
+      <h2>Post to TikTok (Content Posting API)</h2>
+
+      <div class="field">
+        <label class="lbl">Publishing Mode</label>
+        <div class="mode-grid">
+          <label class="mode-opt active" id="modeDirectLabel">
+            <input type="radio" name="pubMode" value="direct" checked />
+            <strong>Direct Post</strong> (<code>video.publish</code>)<br/>
+            <span class="muted" style="font-size:12px;">Directly publishes video to creator's TikTok profile</span>
+          </label>
+          <label class="mode-opt" id="modeInboxLabel">
+            <input type="radio" name="pubMode" value="inbox" />
+            <strong>Upload to Drafts</strong> (<code>video.upload</code>)<br/>
+            <span class="muted" style="font-size:12px;">Sends video to TikTok Inbox / Drafts</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="captionInput">Video Title / Caption (Editable)</label>
+        <textarea id="captionInput" rows="3" maxlength="2200">1632'de Galata Kulesi'nden Boğaz'ı aşan Hezarfen Ahmet Çelebi'nin gerçek hikayesi! #merakiatr #tarih #bilimtarihi #istanbul</textarea>
+      </div>
+
+      <div class="field" id="directOnlyFields">
+        <label class="lbl" for="privacySelect">Who can watch this video (Privacy Level) *</label>
+        <select id="privacySelect">
+          <option value="" selected>Select privacy level...</option>
+        </select>
+      </div>
+
+      <div class="field" id="interactionFields">
+        <label class="lbl">Allow users to (Unchecked by default)</label>
+        <div class="check-row">
+          <label class="check-item"><input type="checkbox" id="chkComment" /> Allow Comment</label>
+          <label class="check-item"><input type="checkbox" id="chkDuet" /> Allow Duet</label>
+          <label class="check-item"><input type="checkbox" id="chkStitch" /> Allow Stitch</label>
+        </div>
+      </div>
+
+      <div class="field" id="disclosureField">
+        <div class="disclosure-box">
+          <label class="check-item" style="font-weight:700;">
+            <input type="checkbox" id="chkCommercial" />
+            Commercial Content Disclosure (Disclose branded or promotional content)
+          </label>
+          <div id="commercialOpts" class="sub-checks">
+            <label class="check-item">
+              <input type="checkbox" id="chkYourBrand" />
+              Your Brand — You are promoting yourself or your own business (Organic)
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkBrandedContent" />
+              Branded Content — Paid partnership with a third party
+            </label>
+          </div>
+          <div id="brandedWarn" class="warn">
+            Branded content visibility cannot be set to private (Only me). Choose Public or Friends, or uncheck Branded Content.
+          </div>
+        </div>
+      </div>
+
+      <div class="music-note">
+        By posting, you agree to <strong>TikTok's Music Usage Confirmation</strong> and confirm your video complies with TikTok Community Guidelines. Uploaded videos may take a few minutes to process before appearing on your profile.
+      </div>
+
+      <button id="btnPublish" class="btn-gold" type="button" disabled>
+        Publish Video to TikTok
+      </button>
+
+      <div id="statusLog" class="status-log">Ready. Step 1: Click "Continue with TikTok" to authorize via Login Kit.</div>
+    </section>
+  </main>
+
+  <script>
+    const CLIENT_KEY = 'sbaw9z4h4modocjt7k';
+    const REDIRECT_URI = 'https://merakiatr.github.io/merakia-legal/studio.html';
+    const BRIDGE_BASE = 'http://127.0.0.1:8787';
+
+    const statusLog = document.getElementById('statusLog');
+    const btnConnect = document.getElementById('btnConnectTikTok');
+    const btnLoadSample = document.getElementById('btnLoadSample');
+    const btnPublish = document.getElementById('btnPublish');
+    const privacySelect = document.getElementById('privacySelect');
+    const chkComment = document.getElementById('chkComment');
+    const chkDuet = document.getElementById('chkDuet');
+    const chkStitch = document.getElementById('chkStitch');
+    const chkCommercial = document.getElementById('chkCommercial');
+    const commercialOpts = document.getElementById('commercialOpts');
+    const chkYourBrand = document.getElementById('chkYourBrand');
+    const chkBrandedContent = document.getElementById('chkBrandedContent');
+    const brandedWarn = document.getElementById('brandedWarn');
+    const videoPreview = document.getElementById('videoPreview');
+    const videoInfo = document.getElementById('videoInfo');
+    const filePicker = document.getElementById('filePicker');
+
+    let isConnected = false;
+    let videoReady = false;
+
+    function log(msg) {
+      statusLog.textContent = msg;
+    }
+
+    function updatePublishButton() {
+      const mode = document.querySelector('input[name="pubMode"]:checked').value;
+      const privacyOk = mode === 'inbox' || Boolean(privacySelect.value);
+      const brandedBlocked = mode === 'direct' && chkCommercial.checked && chkBrandedContent.checked && privacySelect.value === 'SELF_ONLY';
+      brandedWarn.style.display = brandedBlocked ? 'block' : 'none';
+      const commercialMissingChoice = mode === 'direct' && chkCommercial.checked && !chkYourBrand.checked && !chkBrandedContent.checked;
+      btnPublish.disabled = !(isConnected && videoReady && privacyOk && !brandedBlocked && !commercialMissingChoice);
+    }
+
+    btnConnect.addEventListener('click', () => {
+      const scopes = 'user.info.basic,video.upload,video.publish';
+      const authUrl =
+        'https://www.tiktok.com/v2/auth/authorize/' +
+        '?client_key=' + encodeURIComponent(CLIENT_KEY) +
+        '&scope=' + encodeURIComponent(scopes) +
+        '&response_type=code' +
+        '&redirect_uri=' + encodeURIComponent(REDIRECT_URI) +
+        '&state=merakia_studio';
+      window.location.href = authUrl;
+    });
+
+    document.querySelectorAll('input[name="pubMode"]').forEach((el) => {
+      el.addEventListener('change', () => {
+        const mode = document.querySelector('input[name="pubMode"]:checked').value;
+        document.getElementById('modeDirectLabel').classList.toggle('active', mode === 'direct');
+        document.getElementById('modeInboxLabel').classList.toggle('active', mode === 'inbox');
+        document.getElementById('directOnlyFields').style.display = mode === 'direct' ? 'block' : 'none';
+        document.getElementById('interactionFields').style.display = mode === 'direct' ? 'block' : 'none';
+        document.getElementById('disclosureField').style.display = mode === 'direct' ? 'block' : 'none';
+        updatePublishButton();
+      });
+    });
+
+    [privacySelect, chkComment, chkDuet, chkStitch, chkYourBrand, chkBrandedContent].forEach((el) => {
+      el.addEventListener('change', updatePublishButton);
+    });
+
+    chkCommercial.addEventListener('change', () => {
+      commercialOpts.classList.toggle('show', chkCommercial.checked);
+      updatePublishButton();
+    });
+
+    btnLoadSample.addEventListener('click', () => {
+      videoPreview.src = BRIDGE_BASE + '/sample_clip.mp4';
+      videoPreview.load();
+      videoReady = true;
+      videoInfo.textContent = 'Loaded: 001-hezarfen-ahmet-celebi sample clip (9:16 H.264 MP4, 6s)';
+      updatePublishButton();
+    });
+
+    filePicker.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      videoPreview.src = URL.createObjectURL(f);
+      videoPreview.load();
+      videoReady = true;
+      videoInfo.textContent = 'Selected local file: ' + f.name + ' (' + (f.size / (1024 * 1024)).toFixed(2) + ' MB)';
+      updatePublishButton();
+    });
+
+    async function handleOAuthCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      if (!code) return;
+
+      log('Exchanging OAuth code and querying TikTok Creator Info...');
+      try {
+        const res = await fetch(BRIDGE_BASE + '/api/exchange', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          throw new Error(data.error || JSON.stringify(data));
+        }
+
+        const user = data.user || {};
+        const creator = data.creator_info || {};
+        isConnected = true;
+
+        document.getElementById('creatorBox').style.display = 'flex';
+        if (user.avatar_url) document.getElementById('creatorAvatar').src = user.avatar_url;
+        const uname = user.username || creator.creator_username || 'merakia41';
+        const dname = user.display_name || creator.creator_nickname || 'Merakia';
+        const maxSec = creator.max_video_post_duration_sec || 600;
+        document.getElementById('creatorName').textContent = dname + ' (@' + uname + ')';
+        document.getElementById('creatorMeta').textContent = 'Login Kit Verified · Max post length: ' + maxSec + 's';
+
+        // Populate Privacy Level options with NO pre-selected default per TikTok UX rules
+        const labels = {
+          PUBLIC_TO_EVERYONE: 'Everyone (Public)',
+          MUTUAL_FOLLOW_FRIENDS: 'Friends (Mutual Followers)',
+          FOLLOWER_OF_CREATOR: 'Followers',
+          SELF_ONLY: 'Only me (Private)'
+        };
+        const opts = creator.privacy_level_options || ['SELF_ONLY'];
+        privacySelect.innerHTML = '<option value="" selected>Select privacy level...</option>';
+        opts.forEach((opt) => {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = labels[opt] || opt;
+          privacySelect.appendChild(o);
+        });
+
+        chkComment.disabled = Boolean(creator.comment_disabled);
+        chkDuet.disabled = Boolean(creator.duet_disabled);
+        chkStitch.disabled = Boolean(creator.stitch_disabled);
+
+        // Auto-load sample preview clip if local bridge is running
+        videoPreview.src = BRIDGE_BASE + '/sample_clip.mp4';
+        videoPreview.load();
+        videoReady = true;
+        videoInfo.textContent = 'Ready: 001-hezarfen-ahmet-celebi sample clip (9:16 H.264 MP4, 6s)';
+        updatePublishButton();
+
+        log('Connected as ' + dname + ' (@' + uname + '). Select Privacy Level and click Publish Video to TikTok.');
+      } catch (err) {
+        log('OAuth / Creator Info error: ' + err.message);
+      }
+    }
+
+    btnPublish.addEventListener('click', async () => {
+      const mode = document.querySelector('input[name="pubMode"]:checked').value;
+      btnPublish.disabled = true;
+      log('Uploading video to TikTok (' + (mode === 'direct' ? 'Direct Post /v2/post/publish/video/init/' : 'Drafts Inbox /v2/post/publish/inbox/video/init/') + ')...');
+      try {
+        const res = await fetch(BRIDGE_BASE + '/api/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode,
+            title: document.getElementById('captionInput').value,
+            privacy_level: privacySelect.value || 'SELF_ONLY',
+            disable_comment: !chkComment.checked,
+            disable_duet: !chkDuet.checked,
+            disable_stitch: !chkStitch.checked,
+            brand_content_toggle: chkCommercial.checked && chkBrandedContent.checked,
+            brand_organic_toggle: chkCommercial.checked && chkYourBrand.checked
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          throw new Error(data.error || JSON.stringify(data));
+        }
+        log(
+          'SUCCESS (' + (mode === 'direct' ? 'Direct Post' : 'Drafts Inbox') + ')\n' +
+          'publish_id: ' + data.publish_id + '\n' +
+          'status: ' + data.status + '\n' +
+          'note: Video has been submitted to TikTok and may take a short time to process.'
+        );
+      } catch (err) {
+        log('Publish error: ' + err.message);
+      } finally {
+        updatePublishButton();
+      }
+    });
+
+    handleOAuthCallback();
+  </script>
+</body>
+</html>
