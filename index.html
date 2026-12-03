@@ -1,46 +1,581 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Merakia Publisher — Official Portal</title>
+  <title>MERAKIA — Türk Tarihindeki Özel Kişiler | Kısa Belgesel Stüdyosu</title>
+  <meta name="description" content="Merakia (@merakiatr) — Türk tarihinin bilim insanları, mucitleri ve öncü şahsiyetlerini sinematik kısa belgesellerle anlatan bağımsız dijital yayın stüdyosu." />
+  <link rel="icon" type="image/jpeg" href="./avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 820px; margin: 48px auto; padding: 0 20px; line-height: 1.65; color: #0f172a; background: #f8fafc; }
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 28px 32px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); }
-    h1 { margin-top: 0; font-size: 28px; }
-    .badge { display: inline-block; background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
-    .nav { margin: 20px 0; padding: 14px 18px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; }
-    .nav a { font-weight: 600; margin-right: 18px; color: #1d4ed8; }
-    a { color: #1d4ed8; }
-    footer { margin-top: 28px; font-size: 14px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 16px; }
+    :root {
+      --bg: #07090e;
+      --bg-elev: #0e131d;
+      --card: rgba(17, 23, 36, 0.84);
+      --border: rgba(212, 175, 102, 0.22);
+      --border-strong: rgba(212, 175, 102, 0.48);
+      --gold: #e0b96b;
+      --gold-bright: #f5d896;
+      --text: #f3efe6;
+      --muted: #a6b0c3;
+      --red-yt: #ff2d2d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 540px at 50% -10%, rgba(212, 175, 102, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 14, 0.84);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .nav-legal {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-link {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      background: rgba(224, 185, 107, 0.08);
+      transition: all 0.2s ease;
+    }
+    .pill-link:hover {
+      border-color: var(--gold);
+      background: rgba(224, 185, 107, 0.18);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 64px 0 56px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 9, 14, 0.56) 0%, rgba(7, 9, 14, 0.82) 58%, #07090e 100%),
+        url('./banner.jpg') center/cover no-repeat;
+      filter: saturate(0.92);
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .avatar-wrap {
+      display: inline-block;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f7df9f, #9c7228);
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.65), 0 0 36px rgba(224, 185, 107, 0.22);
+      margin-bottom: 18px;
+    }
+    .avatar-wrap img {
+      display: block;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 24, 0.78);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(38px, 6vw, 60px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #fff8ea 0%, #e0b96b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin: 0 auto 28px;
+      font-size: 17.5px;
+      color: #d7deeb;
+      max-width: 680px;
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 19, 29, 0.88);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .btn-yt {
+      background: linear-gradient(135deg, #d91e18, #9b111e);
+      border-color: rgba(255, 110, 110, 0.45);
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(217, 30, 24, 0.28);
+    }
+    .btn-ig {
+      background: linear-gradient(135deg, rgba(193, 53, 132, 0.22), rgba(225, 48, 108, 0.18));
+      border-color: rgba(225, 48, 108, 0.45);
+    }
+    .btn-tt {
+      background: rgba(20, 25, 36, 0.9);
+      border-color: rgba(37, 244, 238, 0.35);
+    }
+    .btn-fb {
+      background: rgba(24, 119, 242, 0.16);
+      border-color: rgba(24, 119, 242, 0.42);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sec-desc { margin: 0; color: var(--muted); font-size: 15px; max-width: 560px; }
+
+    /* Episodes Grid */
+    .grid-episodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
+    }
+    .ep-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .ep-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .ep-top { display: flex; justify-content: space-between; align-items: center; }
+    .ep-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .ep-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .live { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .sched { background: rgba(224, 185, 107, 0.14); color: var(--gold-bright); border: 1px solid var(--border); }
+    .ep-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #fff;
+    }
+    .ep-meta { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .ep-watch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fca5a5;
+    }
+    .ep-watch:hover { text-decoration: underline; }
+
+    /* Pillars */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .pillar {
+      background: linear-gradient(180deg, rgba(17, 23, 36, 0.9), rgba(11, 15, 24, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .pillar h3 { margin: 0 0 8px; font-size: 18px; color: var(--gold-bright); }
+    .pillar p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    /* Compliance / API Section */
+    .compliance-box {
+      background: linear-gradient(135deg, rgba(16, 24, 39, 0.96), rgba(10, 14, 22, 0.98));
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 30px 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .compliance-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    .yt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 45, 45, 0.14);
+      border: 1px solid rgba(255, 45, 45, 0.38);
+      color: #fecaca;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .compliance-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .compliance-list a { color: var(--gold-bright); text-decoration: underline; }
+    .compliance-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(7, 9, 14, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .doc-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(224, 185, 107, 0.12);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--gold-bright);
+    }
+    .doc-btn:hover { background: rgba(224, 185, 107, 0.22); border-color: var(--gold); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a:hover { color: var(--gold-bright); }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">YouTube API Services &amp; TikTok Content Posting Integration</div>
-    <h1>Merakia Publisher</h1>
-    <p><strong>Merakia Publisher</strong> is a private, single-owner publishing automation tool operated by the <strong>Merakia (<code>@merakiatr</code>)</strong> educational documentary channels (<code>merakiatr@gmail.com</code>).</p>
-    <p>It uploads original Turkish historical and scientific educational short-form videos exclusively to the owner's official <strong>YouTube (<code>@merakiatr</code>)</strong>, Instagram Reels, and TikTok channels.</p>
-
-    <div class="nav">
-      <strong>Legal &amp; Compliance Links:</strong><br/>
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="./terms.html">Terms of Service</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./avatar.jpg" alt="Merakia Logo" />
+        <span>MERAKIA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#bolumler">Bölümler</a>
+        <a href="#yaklasim">Yayın Anlayışımız</a>
+        <a href="#api-compliance">Merakia Publisher &amp; API</a>
+      </nav>
+      <div class="nav-legal">
+        <a class="pill-link" href="./privacy.html">Privacy Policy</a>
+        <a class="pill-link" href="./terms.html">Terms of Service</a>
+      </div>
     </div>
+  </header>
 
-    <h2>YouTube API Services Attribution</h2>
-    <p>Merakia Publisher uses <strong>YouTube API Services</strong> (<code>https://www.googleapis.com/auth/youtube.upload</code>) solely to upload pre-rendered educational Shorts to the owner's channel. Review Google and YouTube policies:</p>
-    <ul>
-      <li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a></li>
-      <li><a href="https://www.google.com/policies/privacy">Google Privacy Policy</a></li>
-      <li><a href="https://myaccount.google.com/permissions">Google Security Settings (Revoke Access)</a></li>
-    </ul>
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="avatar-wrap">
+        <img src="./avatar.jpg" alt="Merakia Amblemi" />
+      </div>
+      <div>
+        <div class="eyebrow">Türk Tarihindeki Özel Kişiler · Her Gün 12:00</div>
+      </div>
+      <h1>MERAKIA</h1>
+      <p class="hero-sub">
+        Tarihin bilge isimlerini, mucitlerini ve gökyüzüne yön veren öncülerini; doğrulanmış kaynaklar ve fotogerçekçi kısa belgesel sinemasıyla her gün 60 saniyede keşfet.
+      </p>
+      <div class="social-row">
+        <a class="btn btn-yt" href="https://www.youtube.com/@MerakiaTr" target="_blank" rel="noopener">
+          <span>▶ YouTube · @MerakiaTr</span>
+        </a>
+        <a class="btn btn-ig" href="https://www.instagram.com/merakiatr/" target="_blank" rel="noopener">
+          <span>◎ Instagram · @merakiatr</span>
+        </a>
+        <a class="btn btn-tt" href="https://www.tiktok.com/@merakia41?lang=tr-TR" target="_blank" rel="noopener">
+          <span>♪ TikTok · @merakia41</span>
+        </a>
+        <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61596922840666" target="_blank" rel="noopener">
+          <span>f Facebook · Merakia</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-      Contact: <a href="mailto:merakiatr@gmail.com">merakiatr@gmail.com</a> ·
-      <a href="./privacy.html">Privacy Policy</a> ·
-      <a href="./terms.html">Terms of Service</a>
-    </footer>
-  </div>
+  <section id="bolumler">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Seri 01</div>
+          <h2>Türk Tarihindeki Özel Kişiler</h2>
+        </div>
+        <p class="sec-desc">Her gün saat 12:00 TSİ'de yeni bir kısa belgesel bölümü YouTube Shorts, Instagram Reels ve TikTok'ta yayında.</p>
+      </div>
+
+      <div class="grid-episodes">
+        <article class="ep-card">
+          <div>
+            <div class="ep-top"><span class="ep-num">BÖLÜM 001</span><span class="ep-status live">Yayında</span></div>
+            <h3 class="ep-title">Hezarfen Ahmet Çelebi</h3>
+            <p class="ep-meta">1632'de Galata Kulesi'nden Üsküdar'a rüzgarı okuyarak süzülen uçuş öncüsü.</p>
+          </div>
+          <a class="ep-watch" href="https://www.youtube.com/shorts/6JUANlJdaYE" target="_blank" rel="noopener">▶ YouTube Shorts'ta İzle →</a>
+        </article>
+
+        <article class="ep-card">
+          <div>
+            <div class="ep-top"><span class="ep-num">BÖLÜM 002</span><span class="ep-status live">Yayında</span></div>
+            <h3 class="ep-title">Lagari Hasan Çelebi</h3>
+            <p class="ep-meta">1633'te Sarayburnu'ndan barutlu roketle göğe yükselen ilk insanlı roket denemesi.</p>
+          </div>
+          <a class="ep-watch" href="https://www.youtube.com/shorts/vAHL_kn3KlU" target="_blank" rel="noopener">▶ YouTube Shorts'ta İzle →</a>
+        </article>
+
+        <article class="ep-card">
+          <div>
+            <div class="ep-top"><span class="ep-num">BÖLÜM 003</span><span class="ep-status live">Yayında</span></div>
+            <h3 class="ep-title">El-Cezeri (Bölüm 1)</h3>
+            <p class="ep-meta">800 yıl önce elektrik olmadan su ve dişlilerle çalışan otomata ustası.</p>
+          </div>
+          <a class="ep-watch" href="https://www.youtube.com/shorts/5s3SJ9mIdQA" target="_blank" rel="noopener">▶ YouTube Shorts'ta İzle →</a>
+        </article>
+
+        <article class="ep-card">
+          <div>
+            <div class="ep-top"><span class="ep-num">BÖLÜM 004</span><span class="ep-status sched">4 Ara · 12:00</span></div>
+            <h3 class="ep-title">El-Cezeri (Bölüm 2)</h3>
+            <p class="ep-meta">Krank-biyel mekanizması ve 12 harfli şifreli kilitlerin 800 yıllık mühendisliği.</p>
+          </div>
+          <span class="ep-meta">YouTube · Instagram · TikTok</span>
+        </article>
+
+        <article class="ep-card">
+          <div>
+            <div class="ep-top"><span class="ep-num">BÖLÜM 005</span><span class="ep-status sched">5 Ara · 12:00</span></div>
+            <h3 class="ep-title">Piri Reis (1513 Haritası)</h3>
+            <p class="ep-meta">Gelibolu'da ceylan derisi üzerine çizilen 20 haritalık dünya mirası.</p>
+          </div>
+          <span class="ep-meta">YouTube · Instagram · TikTok</span>
+        </article>
+
+        <article class="ep-card">
+          <div>
+            <div class="ep-top"><span class="ep-num">BÖLÜM 006</span><span class="ep-status sched">6 Ara · 12:00</span></div>
+            <h3 class="ep-title">Piri Reis (Kitab-ı Bahriye)</h3>
+            <p class="ep-meta">Akdeniz'in her koyunu, sığlığını ve rüzgar yönünü kaydeden denizcilik rehberi.</p>
+          </div>
+          <span class="ep-meta">YouTube · Instagram · TikTok</span>
+        </article>
+
+        <article class="ep-card">
+          <div>
+            <div class="ep-top"><span class="ep-num">BÖLÜM 007</span><span class="ep-status sched">7 Ara · 12:00</span></div>
+            <h3 class="ep-title">Ali Kuşçu</h3>
+            <p class="ep-meta">Semerkant'tan İstanbul'a astronomiyi taşıyan, adı Ay kraterine verilen bilim insanı.</p>
+          </div>
+          <span class="ep-meta">YouTube · Instagram · TikTok</span>
+        </article>
+
+        <article class="ep-card">
+          <div>
+            <div class="ep-top"><span class="ep-num">BÖLÜM 008</span><span class="ep-status sched">8 Ara · 12:00</span></div>
+            <h3 class="ep-title">Uluğ Bey</h3>
+            <p class="ep-meta">Teleskopsuz 1.018 yıldızın konumunu ve yılı 1 dakika hassasiyetle ölçen astronom hükümdar.</p>
+          </div>
+          <span class="ep-meta">YouTube · Instagram · TikTok</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="yaklasim" style="padding-top: 12px;">
+    <div class="container">
+      <div class="grid-3">
+        <div class="pillar">
+          <h3>Doğrulanmış Tarihsel Gerçeklik</h3>
+          <p>Anlatılan her tarih, isim, ölçü ve mekan gerçek tarihi kaynaklara dayanır; abartı veya kurguya yer verilmez.</p>
+        </div>
+        <div class="pillar">
+          <h3>Sinematik Belgesel Dili</h3>
+          <p>Dönemin taş, pirinç ve ahşap dokularına sadık kalınarak, tüm aileye uygun sakin ve öğretici bir görsel dil kurulur.</p>
+        </div>
+        <div class="pillar">
+          <h3>Şeffaf Yapay Zeka Kullanımı</h3>
+          <p>Görsel canlandırmalarda kullanılan sentetik medya teknolojileri her platformda açık ve dürüst şekilde beyan edilir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="api-compliance">
+    <div class="container">
+      <div class="compliance-box">
+        <div>
+          <div class="yt-badge">▶ YouTube API Services &amp; Platform Integrations</div>
+          <h2 style="font-size: 26px; margin-bottom: 10px;">Merakia Publisher — Official Automation Portal</h2>
+          <p style="margin: 0; color: #d7deeb; font-size: 14.5px;">
+            <strong>Merakia Publisher</strong> is a private, single-owner publishing automation tool operated by Merakia (<code>merakiatr@gmail.com</code>) to publish original educational documentaries exclusively to our official <a href="https://www.youtube.com/@MerakiaTr" style="color:var(--gold-bright);text-decoration:underline;">YouTube (@MerakiaTr)</a>, Instagram, and TikTok channels. There is no public user sign-up or third-party data collection.
+          </p>
+          <ul class="compliance-list">
+            <li><strong>YouTube API Services Notice:</strong> Merakia Publisher uses YouTube API Services (<code>youtube.upload</code> scope, GCP Project <code>#1082992677454</code>).</li>
+            <li><strong>Policy Links:</strong> <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> · <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+            <li><strong>Revoke Access:</strong> <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Security Settings (myaccount.google.com/permissions)</a></li>
+          </ul>
+        </div>
+
+        <div class="compliance-actions">
+          <div style="font-size: 13px; color: var(--muted); font-weight: 600;">Legal &amp; Compliance Documents</div>
+          <a class="doc-btn" href="./privacy.html">
+            <span>Privacy Policy (Gizlilik Politikası)</span>
+            <span>→</span>
+          </a>
+          <a class="doc-btn" href="./terms.html">
+            <span>Terms of Service (Hizmet Şartları)</span>
+            <span>→</span>
+          </a>
+          <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">
+            Contact / Owner: <a href="mailto:merakiatr@gmail.com" style="color: var(--gold-bright);">merakiatr@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>© 2026 Merakia (<code>@merakiatr</code>) · Türk Tarihindeki Özel Kişiler</div>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@MerakiaTr" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/merakiatr/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@merakia41?lang=tr-TR" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61596922840666" target="_blank" rel="noopener">Facebook</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
